@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HELLGATE '93 — Retro Raycasting FPS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-shell">
+    <div id="viewport-wrap">
+      <canvas id="game-canvas" width="400" height="250"></canvas>
+
+      <!-- Title / Menu Overlay -->
+      <div id="menu-overlay" class="overlay active">
+        <div class="menu-card">
+          <div class="logo-sub">UAC SECTOR 7 // SHAREWARE EDITION</div>
+          <h1 class="doom-title">HELLGATE '93</h1>
+          <p class="tagline">A 1993-style raycasting FPS in pure HTML5 Canvas &amp; Web Audio</p>
+
+          <div class="menu-section">
+            <div class="section-label">SELECT DIFFICULTY</div>
+            <div class="difficulty-list" id="difficulty-list">
+              <button class="diff-btn" data-diff="0">I'M TOO YOUNG TO DIE <span class="hint">(0.5x dmg, +ammo)</span></button>
+              <button class="diff-btn selected" data-diff="1">HURT ME PLENTY <span class="hint">(Standard)</span></button>
+              <button class="diff-btn" data-diff="2">ULTRA-VIOLENCE <span class="hint">(1.5x dmg, fast foes)</span></button>
+            </div>
+          </div>
+
+          <button id="start-btn" class="primary-btn">ENTER THE HANGAR</button>
+
+          <div class="controls-grid">
+            <div><kbd>W A S D</kbd> / <kbd>Arrows</kbd> Move &amp; Strafe</div>
+            <div><kbd>Mouse</kbd> or <kbd>Q / E</kbd> Turn</div>
+            <div><kbd>Click</kbd> / <kbd>Ctrl</kbd> / <kbd>F</kbd> Fire</div>
+            <div><kbd>Space</kbd> Open Doors / Exit</div>
+            <div><kbd>1 - 5</kbd> Switch Weapons</div>
+            <div><kbd>Shift</kbd> Run &nbsp;|&nbsp; <kbd>Tab</kbd> Automap</div>
+            <div><kbd>M</kbd> Mute Audio &nbsp;|&nbsp; <kbd>P</kbd> Pause</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pause Overlay -->
+      <div id="pause-overlay" class="overlay">
+        <div class="menu-card compact">
+          <h2 class="doom-subtitle">PAUSED</h2>
+          <p class="pause-hint">Click Resume to re-lock mouse cursor</p>
+          <div class="btn-row">
+            <button id="resume-btn" class="primary-btn">RESUME</button>
+            <button id="restart-level-btn" class="secondary-btn">RESTART LEVEL</button>
+            <button id="quit-menu-btn" class="secondary-btn">MAIN MENU</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Intermission / Death / Victory Overlay -->
+      <div id="intermission-overlay" class="overlay">
+        <div class="menu-card compact">
+          <div id="intermission-header" class="logo-sub">SECTOR CLEARED</div>
+          <h2 id="intermission-title" class="doom-subtitle">E1M1: HANGAR BREACH</h2>
+          <div id="intermission-stats" class="stats-board">
+            <div class="stat-row"><span>KILLS</span><span id="stat-kills">0%</span></div>
+            <div class="stat-row"><span>ITEMS</span><span id="stat-items">0%</span></div>
+            <div class="stat-row"><span>SECRETS</span><span id="stat-secrets">0%</span></div>
+            <div class="stat-row"><span>TIME</span><span id="stat-time">00:00</span></div>
+          </div>
+          <button id="intermission-btn" class="primary-btn">NEXT SECTOR</button>
+        </div>
+      </div>
+
+      <!-- Top-right quick controls -->
+      <div id="top-bar">
+        <span id="level-badge">E1M1</span>
+        <button id="mute-btn" title="Toggle Sound (M)">SFX: ON</button>
+        <button id="map-btn" title="Toggle Automap (Tab)">MAP</button>
+        <button id="pause-btn" title="Pause (P)">PAUSE</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
